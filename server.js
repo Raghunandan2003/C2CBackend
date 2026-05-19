@@ -8,30 +8,8 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI;
 
-const allowedOrigins = [
-  'http://localhost:5173',
-  'http://localhost:5174',
-  'http://127.0.0.1:5173',
-  'http://127.0.0.1:5174'
-];
-
-if (process.env.FRONTEND_URL) {
-  const urls = process.env.FRONTEND_URL.split(',').map(url => url.trim());
-  allowedOrigins.push(...urls);
-}
-
-app.use(cors({
-  origin: function (origin, callback) {
-    // allow requests with no origin (like mobile apps or curl requests)
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.indexOf(origin) === -1) {
-      const msg = 'The CORS policy for this site does not allow access from the specified Origin.';
-      return callback(new Error(msg), false);
-    }
-    return callback(null, true);
-  },
-  credentials: true
-}));
+// ── CORS CONFIGURATION (Allows all origins to prevent deployment CORS / "Failed to fetch" errors)
+app.use(cors());
 
 // ── MIDDLEWARE ──
 app.use(bodyParser.json());
