@@ -1,0 +1,89 @@
+{
+	"info": {
+		"_postman_id": "c2c8f8b8-8c1d-4eb4-b9a3-835639eb14aa",
+		"name": "C2C Nexora API",
+		"description": "Official Postman Collection for testing the C2C Nexora Backend deployed on Render (https://c2cbackend-hi04.onrender.com).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/health",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"health"
+					]
+				},
+				"description": "Verifies that the Express API is live and successfully running on Render."
+			},
+			"response": []
+		},
+		{
+			"name": "Submit Enrollment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Jane Doe\",\n  \"phone\": \"9876543210\",\n  \"email\": \"jane.doe@example.com\",\n  \"course\": \"MERN Stack Development\",\n  \"message\": \"Hi, I am interested in joining the upcoming cohort starting next month!\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/enroll",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"enroll"
+					]
+				},
+				"description": "Submits a new student enrollment form to the backend, which persists the data to the MongoDB Atlas database cluster."
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Enrollments",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/enrollments",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"enrollments"
+					]
+				},
+				"description": "Retrieves the full list of student enrollments from the database, sorted with the newest records first."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://c2cbackend-hi04.onrender.com",
+			"type": "string"
+		}
+	]
+}
